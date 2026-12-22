@@ -46,7 +46,7 @@ Các skill cho agent không gắn riêng với bản thảo (skill viết bài v
 
 ### `docs/`, `paper/`, `website/` và `.agent/`
 
-`docs/en/` là tài liệu chuẩn và `docs/vi/` chứa bản dịch tương ứng. `paper/` là workspace LaTeX Elsevier CAS: toàn bộ bài báo nằm trong một `main.tex`, hình nằm trong `figs/`, skill viết bài cục bộ hướng dẫn agent AI, `nature-figure` quy định hợp đồng hình và kiểm tra hình tự động, còn `nature-reviewer` chạy mô phỏng phản biện khi được yêu cầu, với hồ sơ lưu trong `experiments/`. `website/` là dashboard dự án không cần dependency, chỉ tổng hợp các bằng chứng chuẩn chứ không thay thế chúng. `.agent/` chứa ngữ cảnh vận hành hiện tại và quyết định lâu dài, không phải bản ghi hội thoại hay lịch sử thí nghiệm thứ hai. `CHANGELOG.md` ghi các phiên bản và cập nhật đáng chú ý.
+`docs/en/` là tài liệu chuẩn và `docs/vi/` chứa bản dịch tương ứng. `paper/` là workspace LaTeX Elsevier CAS: toàn bộ bài báo nằm trong một `main.tex`, hình nằm trong `figs/`, skill viết bài cục bộ hướng dẫn agent AI, `nature-figure` quy định hợp đồng hình và kiểm tra hình tự động, `nature-reviewer` chạy mô phỏng phản biện khi được yêu cầu, với hồ sơ lưu trong `experiments/`, còn `review-response` cân nhắc từng ý kiến phản biện trước khi sửa bản thảo. `website/` là dashboard dự án không cần dependency, chỉ tổng hợp các bằng chứng chuẩn chứ không thay thế chúng. `.agent/` chứa ngữ cảnh vận hành hiện tại và quyết định lâu dài, không phải bản ghi hội thoại hay lịch sử thí nghiệm thứ hai. `CHANGELOG.md` ghi các phiên bản và cập nhật đáng chú ý.
 
 ## Nội dung nên đưa vào Git
 
