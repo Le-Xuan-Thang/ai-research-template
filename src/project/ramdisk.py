@@ -85,7 +85,7 @@ def scratch_dir(persistent_run_dir, need_gb=0.0, project=None):
     project = project or Path.cwd().name
     if ok:
         cwd = Path.cwd().resolve()
-        rel = run.relative_to(cwd) if run.is_relative_to(cwd) else Path(*run.parts[1:])   # full path keeps runs distinct
+        rel = run.relative_to(cwd) if run.is_relative_to(cwd) else Path(*run.parts[1:])
         path = Path(_root()) / project / rel
     else:
         path = run / "scratch"
