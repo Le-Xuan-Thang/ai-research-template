@@ -1,14 +1,10 @@
-"""Triage of peer-review concerns: extract them, check the decisions, summarize, follow them into the next round.
-
-Usage: review_triage.py init|check|summary <review_run_dir>
-       review_triage.py followup <new_run_dir> <previous_run_dir>
-Reads <run>/reports/*.md; writes <run>/triage/{concerns.csv,issues.csv,summary.md}. followup writes <new_run>/triage/followup.csv on the
-first call and checks it and writes followup.md on every later call. Standard library only."""
 import csv
 import re
 import sys
 from pathlib import Path
 
+USAGE = """review_triage.py init|check|summary <review_run_dir>
+review_triage.py followup <new_run_dir> <previous_run_dir>"""
 CONCERN = ["id", "reviewer", "severity", "blocking", "topic", "concern", "issue"]
 ISSUE = ["issue", "title", "core_effect", "validity", "disclosed_at", "headline_ok", "improves", "decision", "evidence", "action"]
 ALLOWED = {"core_effect": {"core", "side", "none"}, "validity": {"correct", "partly", "incorrect", "unverified"}, "headline_ok": {"yes", "no", ""},
@@ -19,7 +15,6 @@ HEAD = re.compile(r"^[#*\s]*(R\d+)-([Mm])(\d+)\s*\[([^\]]+)\]", re.M)
 
 
 def field(block, *names):
-    """Text after a bold label such as **Concern**, up to the next bold label at the start of a line."""
     for n in names:
         m = re.search(rf"^\s*[-*]?\s*\*\*{n}\.?\*\*[ :.]*(.*?)(?=^\s*[-*]?\s*\*\*[A-Z]|^#|\Z)", block, re.M | re.S)
         if m and m[1].strip():
@@ -47,7 +42,6 @@ def write(path, cols, rows):
 
 
 def reports(run):
-    """Concerns of all reports; stops on empty reports, reports without concern IDs and duplicate IDs."""
     files = sorted((run / "reports").glob("*.md")); rows = []
     if not files:
         sys.exit(f"no reports in {run / 'reports'}")
@@ -71,7 +65,6 @@ def init(run):
 
 
 def problems(run):
-    """Returns (errors, warnings, concerns, issues)."""
     con, iss = read(run / "triage/concerns.csv"), read(run / "triage/issues.csv"); err, warn = [], []; ids = [i.get("issue", "") for i in iss]
     source = {r["id"] for r in reports(run)}; listed = [c["id"] for c in con]
     err += [f"{i}: in the reports but not in concerns.csv" for i in sorted(source - set(listed))] + [f"{i}: not in the reports" for i in sorted(set(listed) - source)]
@@ -123,7 +116,6 @@ def summary(run):
 
 
 def followup(new, old):
-    """Status of every issue of the previous round in the revised manuscript; concerns of the new round without a match are new."""
     path = new / "triage/followup.csv"; prev, con = read(old / "triage/issues.csv"), reports(new)
     if not prev:
         sys.exit(f"{old}: no issues in the previous triage")
@@ -150,5 +142,5 @@ if __name__ == "__main__":
     if len(sys.argv) == 4 and sys.argv[1] == "followup":
         sys.exit(followup(Path(sys.argv[2]), Path(sys.argv[3])))
     if len(sys.argv) != 3 or sys.argv[1] not in {"init", "check", "summary"}:
-        sys.exit(__doc__)
+        sys.exit(USAGE)
     sys.exit({"init": init, "check": check, "summary": summary}[sys.argv[1]](Path(sys.argv[2])))

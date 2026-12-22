@@ -1,14 +1,11 @@
-"""Run: python -m unittest discover -s paper/Skills/review-response/scripts"""
 import contextlib
 import csv
 import io
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-import review_triage as T  # noqa: E402
+import review_triage as T
 
 REPORT = """# Reviewer 1
 ### R1-M1 [statistics]
@@ -73,7 +70,7 @@ class Triage(unittest.TestCase):
             with open(path, "w", newline="", encoding="utf-8") as f:
                 w = csv.DictWriter(f, T.FOLLOW); w.writeheader(); w.writerows(rows)
             return go()
-        self.assertEqual(go(), 0); self.assertEqual(go(), 1)                                            # created, then status missing
+        self.assertEqual(go(), 0); self.assertEqual(go(), 1)
         self.assertEqual(status(status="partly", location="Sec. 3", comment="no seed", raised_again_by="R2-M1"), 0)
         text = (new / "triage/followup.md").read_text(encoding="utf-8"); self.assertIn("(1 of 2)", text); self.assertIn("- R2-m1 (minor)", text)
         for bad in (dict(status="done"), dict(location=""), dict(comment=""), dict(raised_again_by="R9-M9"), dict(status="rebuttal_accepted")):
