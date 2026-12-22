@@ -13,6 +13,7 @@ This directory is the publication workspace for an Elsevier journal manuscript u
 - `Skills/nature-figure/`: figure contract and QA scripts (text collisions, 5 pt glyph floor, panel alignment), Python only; adapted from nature-skills (Apache-2.0).
 - `Skills/nature-reviewer/`: mock peer review with three blind reviewers, forensic numerical audit and synthesis; `RUN.md` and `templates/` explain how to run it here. Adapted from nature-skills (Apache-2.0).
 - `Skills/nature-shared/`: one shared file used by `nature-reviewer`.
+- `Skills/review-response/`: weigh reviewer concerns before revising, with a checked triage table and a response-letter template.
 
 Use `cas-dc` instead of `cas-sc` only when the target journal requires the double-column layout. Confirm the current author guidelines of the selected journal before submission.
 
