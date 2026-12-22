@@ -64,6 +64,21 @@ class Triage(unittest.TestCase):
         (self.run_dir / "reports/reviewer2.md").write_text("", encoding="utf-8"); self.assertRaises(SystemExit, T.reports, self.run_dir)
         (self.run_dir / "reports/reviewer2.md").write_text(REPORT, encoding="utf-8"); self.assertRaises(SystemExit, T.reports, self.run_dir)
 
+    def test_followup(self):
+        T.init(self.run_dir); self.fill(); new = self.run_dir / "next"; (new / "reports").mkdir(parents=True); (new / "reports/r.md").write_text(REPORT.replace("R1-", "R2-"), encoding="utf-8")
+        go = lambda: T.followup(new, self.run_dir); path = new / "triage/followup.csv"
+
+        def status(**change):
+            rows = [{**r, **change} for r in T.read(path)]
+            with open(path, "w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, T.FOLLOW); w.writeheader(); w.writerows(rows)
+            return go()
+        self.assertEqual(go(), 0); self.assertEqual(go(), 1)                                            # created, then status missing
+        self.assertEqual(status(status="partly", location="Sec. 3", comment="no seed", raised_again_by="R2-M1"), 0)
+        text = (new / "triage/followup.md").read_text(encoding="utf-8"); self.assertIn("(1 of 2)", text); self.assertIn("- R2-m1 (minor)", text)
+        for bad in (dict(status="done"), dict(location=""), dict(comment=""), dict(raised_again_by="R9-M9"), dict(status="rebuttal_accepted")):
+            keep = T.read(path)[0]; self.assertEqual(status(**bad), 1, bad); status(**{k: keep[k] for k in bad})
+
 
 if __name__ == "__main__":
     unittest.main()

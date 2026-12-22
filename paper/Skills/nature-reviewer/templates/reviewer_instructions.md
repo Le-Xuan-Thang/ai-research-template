@@ -14,7 +14,9 @@ speculate about them.
 5. Write ONE report in exactly the per-reviewer skeleton of `report-structure.md`. Use IDs
    `R<n>-M1...` for Major Concerns and `R<n>-m1...` for Minor Comments.
 6. Severity comes from impact on the central case. No quota. Empty tiers say
-   `None identified from the supplied material`.
+   `None identified from the supplied material`. A concern is Major only if the central claim would change, or
+   could not be judged, if you are right. A condition that the body states and only the abstract omits is Minor.
+   Say whether each concern is an error shown by the text (quote it) or a question because the text is unclear.
 7. Formal, direct, evidence-based. Do not write a rebuttal or a decision letter.
 8. Save the report to the output path in your brief, then reply with ONLY:
    `REPORT_PATH: <path>`, `MAJOR: <count>`, `MINOR: <count>`, `BLOCKING: <count>`,

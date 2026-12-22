@@ -87,3 +87,24 @@ Be polite and short. Do not thank in every answer and do not claim changes that 
 A mock review is more informative when the reviewers are different models. Give each the same packet in a clean directory without
 earlier reviews, records or repository history. Ask the user before sending an unpublished manuscript to an external service.
 Confirm that each report is complete: an exit code of 0 can hide an empty report, for example after a usage limit.
+
+## Next round (re-review)
+
+A reviewer model does not remember the previous round. A fresh review of the revised paper therefore does not show what was
+solved, and a check of the old concerns alone misses errors that the revision introduced. Do both, in this order:
+
+1. **Fresh reading.** New run directory, same packet, instructions and reviewers as before, revised manuscript. Do not tell the
+   reviewers that it is a revision, and check that the files contain no trace of it. Triage these reports as usual.
+2. **Follow-up.** A separate context reads the previous issues, the response letter and the revised manuscript, following
+   `templates/followup_instructions.md`. `... review_triage.py followup <new_run> <previous_run>` creates `triage/followup.csv`;
+   fill it, then run the same command again to check it and to write `followup.md`.
+3. **Merge.** Link concerns of the fresh reading to old issues in `raised_again_by`. What has no link is new: caused by the
+   revision, or missed before.
+
+An issue marked `resolved` that a fresh reviewer raises again needs a second look: the change may be hard to find, or incomplete.
+
+Reading the result:
+
+- Compare issues, not counts or grades. One run per round varies by chance; major and minor are not stable between runs.
+- A second "major revision" does not mean that the revision failed. Look at what is still open and whether it has `core` effect.
+- Stop when no open issue has `core` effect and the remaining ones are decided. A review without any concern is not the goal.

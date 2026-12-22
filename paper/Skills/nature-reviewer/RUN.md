@@ -41,6 +41,11 @@ blindness is not guaranteed, as `SKILL.md` requires.
    Link the run from the project's evidence records. Do not change `paper/main.tex` unless the user
    starts a revision.
 
+## Second round after a revision
+
+Repeat the run with the same reviewers and instructions on the revised manuscript, without telling them that it is a revision.
+Then follow up the previous issues in a separate pass: section "Next round" of `../review-response/SKILL.md`.
+
 ## Calibration notes
 
 - The skill's criteria are written for *Nature*. For a disciplinary journal, tell reviewers in the

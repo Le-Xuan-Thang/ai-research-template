@@ -1,7 +1,9 @@
-"""Triage of peer-review concerns: extract them, check the decisions, summarize.
+"""Triage of peer-review concerns: extract them, check the decisions, summarize, follow them into the next round.
 
 Usage: review_triage.py init|check|summary <review_run_dir>
-Reads <run>/reports/*.md; writes <run>/triage/{concerns.csv,issues.csv,summary.md}. Standard library only."""
+       review_triage.py followup <new_run_dir> <previous_run_dir>
+Reads <run>/reports/*.md; writes <run>/triage/{concerns.csv,issues.csv,summary.md}. followup writes <new_run>/triage/followup.csv on the
+first call and checks it and writes followup.md on every later call. Standard library only."""
 import csv
 import re
 import sys
@@ -11,6 +13,8 @@ CONCERN = ["id", "reviewer", "severity", "blocking", "topic", "concern", "issue"
 ISSUE = ["issue", "title", "core_effect", "validity", "disclosed_at", "headline_ok", "improves", "decision", "evidence", "action"]
 ALLOWED = {"core_effect": {"core", "side", "none"}, "validity": {"correct", "partly", "incorrect", "unverified"}, "headline_ok": {"yes", "no", ""},
            "improves": {"yes", "no"}, "decision": {"fix_text", "new_analysis", "limit_claim", "clarify", "disclose", "rebut", "decline", "open"}}
+FOLLOW = ["issue", "title", "core_effect", "decision", "action", "status", "location", "comment", "raised_again_by"]
+STATUS = ["resolved", "partly", "not_resolved", "rebuttal_accepted", "rebuttal_rejected", "not_assessable"]
 HEAD = re.compile(r"^[#*\s]*(R\d+)-([Mm])(\d+)\s*\[([^\]]+)\]", re.M)
 
 
@@ -118,7 +122,33 @@ def summary(run):
     (run / "triage/summary.md").write_text("\n".join(out) + "\n", encoding="utf-8"); print(run / "triage/summary.md"); return 0
 
 
+def followup(new, old):
+    """Status of every issue of the previous round in the revised manuscript; concerns of the new round without a match are new."""
+    path = new / "triage/followup.csv"; prev, con = read(old / "triage/issues.csv"), reports(new)
+    if not prev:
+        sys.exit(f"{old}: no issues in the previous triage")
+    if not path.exists():
+        path.parent.mkdir(exist_ok=True); write(path, FOLLOW, [{k: i.get(k, "") for k in FOLLOW} for i in prev]); print(f"{len(prev)} issues to follow up -> {path}"); return 0
+    rows = read(path); ids = [r["issue"] for r in rows]; known = {c["id"] for c in con}; again = {r["issue"]: re.findall(r"R\d+-[Mm]\d+", r["raised_again_by"]) for r in rows}; want = {i["issue"]: i for i in prev}
+    err = [f"{i}: missing in followup.csv" for i in want if i not in ids] + [f"{i}: not an issue of the previous round" for i in ids if i not in want] + [f"{i}: listed twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    for r in rows:
+        n, s = r["issue"], r["status"]; dec = want.get(n, {}).get("decision", "")
+        s not in STATUS and err.append(f"{n}: status must be one of {', '.join(STATUS)}")
+        s in STATUS and s != "not_assessable" and not r["location"] and err.append(f"{n}: location in the revised manuscript or response is missing")
+        s in {"partly", "not_resolved", "rebuttal_rejected", "not_assessable"} and not r["comment"] and err.append(f"{n}: comment is missing")
+        s.startswith("rebuttal") and dec not in {"rebut", "disclose", "decline"} and err.append(f"{n}: rebuttal status, but the previous decision was {dec}")
+        err += [f"{n}: {c} is not a concern of the new round" for c in again[n] if c not in known]
+        s in {"resolved", "rebuttal_accepted"} and again[n] and print("WARNING", f"{n}: {s}, but raised again by {', '.join(again[n])}")
+    [print("ERROR  ", e) for e in err]; matched = {c for v in again.values() for c in v}; fresh = [c for c in con if c["id"] not in matched]; cell = lambda t: t.replace("|", "\\|").replace("\n", " ")
+    out = ["# Follow-up of the previous round", ""] + ([f"**Incomplete: {len(err)} errors.**", ""] if err else []) + ["| Status | Issues |", "|---|---|"] + [f"| {s} | {k} |" for s in STATUS if (k := sum(r["status"] == s for r in rows))]
+    out += ["", "| Issue | Previous decision | Status | Where | Comment | Raised again by |", "|---|---|---|---|---|---|"] + ["| " + " | ".join(cell(t) for t in (f"{r['issue']} {r['title']}", r["decision"], r["status"], r["location"], r["comment"], r["raised_again_by"])) + " |" for r in rows]
+    out += ["", f"## Concerns without a match in the previous round ({len(fresh)} of {len(con)})", ""] + [f"- {c['id']} ({c['severity']}{', blocking' if c['blocking'] == 'yes' else ''}): {c['topic']}" for c in fresh]
+    (new / "triage/followup.md").write_text("\n".join(out) + "\n", encoding="utf-8"); print(f"{len(rows)} issues followed up, {len(fresh)} new concerns, {len(err)} errors -> {new / 'triage/followup.md'}"); return 1 if err else 0
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 4 and sys.argv[1] == "followup":
+        sys.exit(followup(Path(sys.argv[2]), Path(sys.argv[3])))
     if len(sys.argv) != 3 or sys.argv[1] not in {"init", "check", "summary"}:
         sys.exit(__doc__)
     sys.exit({"init": init, "check": check, "summary": summary}[sys.argv[1]](Path(sys.argv[2])))
