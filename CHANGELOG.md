@@ -6,6 +6,7 @@ All notable changes to this research project are documented here. This file foll
 
 ### Added
 
+- `AGENTS.md`: privacy rule for commits, pull requests, issues and releases.
 - Improve-layout skill: rules for what belongs in the body and what in an appendix, and for keeping appendix tables inside the appendix.
 
 ### Fixed
