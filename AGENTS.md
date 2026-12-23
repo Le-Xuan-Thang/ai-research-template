@@ -28,6 +28,7 @@ Repository rules:
 - When review reports arrive (real or mock), follow `paper/Skills/review-response/SKILL.md` before editing the manuscript: triage every concern against the core claim with checked evidence, and ask the user before revising.
 - Before launching long or file-heavy runs (simulation, training sweeps), follow `Skills/ramdisk-workspace/SKILL.md`: regenerable intermediates on a tmpfs ramdisk when available, final artefacts promoted to the experiment directory with checksum verification after each run.
 - Record notable project-level changes in `CHANGELOG.md` under `Unreleased`.
+- Keep private data out of commits, pull requests, issues, and releases: no AI attribution lines or session links, no personal email, home path, host name, or token. Commit with the GitHub no-reply address (`git config user.email`).
 
 After meaningful work:
 

@@ -26,6 +26,11 @@ space. This skill measures the layout and moves the float blocks in the source u
 8. **Last step.** Every text edit shifts the pages. Run the audit again after the last edit.
 9. **Limits.** The publisher sets the pages again after acceptance. The layout serves the submitted and shared PDF, so do not
    change scientific content for it.
+10. **Body or appendix.** A table or figure that a result, a comparison or a conclusion depends on belongs in the body, complete. The
+    appendix holds only what a reader needs to repeat the work, such as settings and seeds. If the body needs only a few values of an
+    appendix table, add them to a body table or to the text.
+11. **Keep appendix floats in the appendix.** Put the appendix after the acknowledgement and before the references, place its tables below
+    the text that cites them (`!h`, the one exception to rule 1), close it with `\FloatBarrier` (package `placeins`), and number them A.1, A.2.
 
 ## Workflow
 
@@ -59,4 +64,4 @@ The tools need `pymupdf` and `pdflatex` and live in `scripts/`. Run them from th
 
 - Each float stands between blank lines, outside lists and paragraphs, in a `figure` or `table` environment. Starred versions work.
 - The caption label is printed as `Figure N`, `Fig. N` or `Table N`.
-- The search covers the text from the first `\section` to the bibliography. Floats of an appendix stay in the appendix.
+- The search covers the text from the first `\section` to the bibliography. Floats of an appendix stay in the appendix and keep their placement.

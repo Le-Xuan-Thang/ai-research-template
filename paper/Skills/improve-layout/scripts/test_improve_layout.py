@@ -1,5 +1,6 @@
 import unittest
 
+import check_layout
 import improve_layout as fs
 
 TEX = r"""\documentclass{article}
@@ -22,7 +23,7 @@ Third paragraph.
 \appendix
 \section{Extra}
 
-\begin{table}
+\begin{table}[!h]
 \caption{C}
 \end{table}
 
@@ -47,12 +48,28 @@ class SourceTest(unittest.TestCase):
     def test_placement_becomes_top(self):
         self.assertTrue(self.src["floats"][0].startswith("\\begin{figure}[t]"))
         self.assertTrue(self.src["floats"][1].startswith("\\begin{table}[pos=t]"))
-        self.assertTrue(self.src["floats"][2].startswith("\\begin{table}[t]"))
+
+    def test_forced_placement_in_the_body_becomes_top(self):
+        self.assertEqual(fs.set_top("\\begin{table}[pos=!h]\nx"), "\\begin{table}[pos=t]\nx")
+        self.assertEqual(fs.set_top("\\begin{figure}[!htbp]\nx"), "\\begin{figure}[t]\nx")
+
+    def test_appendix_keeps_its_placement(self):
+        self.assertTrue(self.src["floats"][2].startswith("\\begin{table}[!h]"))
 
     def test_order_and_appendix_are_protected(self):
         self.assertTrue(fs.allowed(self.src, [2, 1, 4]))
         self.assertFalse(fs.allowed(self.src, [1, 2, 2]))
         self.assertFalse(fs.allowed(self.src, [1, 4, 4]))
+
+
+class AuditTest(unittest.TestCase):
+    def test_citation_of_appendix_float_is_found(self):
+        found = check_layout.first_citations([page(1, 40, text="Table 2 and Fig. 1."), page(2, 40, text="see Table A.1.")])
+        self.assertEqual(found, {"Table 2": 1, "Figure 1": 1, "Table A.1": 2})
+
+    def test_only_body_floats_must_be_at_the_top(self):
+        self.assertTrue(check_layout.must_be_at_top("Table 1"))
+        self.assertFalse(check_layout.must_be_at_top("Table A.1"))
 
 
 class CostTest(unittest.TestCase):
