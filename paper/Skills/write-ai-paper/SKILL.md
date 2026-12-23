@@ -24,7 +24,7 @@ Produce publication-ready scientific prose that is faithful to the supplied rese
 - Equations, mathematical notation, symbols, or equation references: read [Equations.md](Equations.md).
 - Literature verification, citation integrity, or BibTeX creation and cleanup: read [References.md](References.md).
 - Formatting `tabular*` with `latexindent` or the documented TeXstudio table workaround: read [Tables.md](Tables.md).
-- Position of figures and tables on the pages: follow [figure-table-layout](../figure-table-layout/SKILL.md).
+- Position of figures and tables on the pages: follow [improve-layout](../improve-layout/SKILL.md).
 
 ## Evidence and missing information
 

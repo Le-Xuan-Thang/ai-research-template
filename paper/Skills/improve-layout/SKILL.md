@@ -1,5 +1,5 @@
 ---
-name: figure-table-layout
+name: improve-layout
 description: Place figures and tables in a LaTeX manuscript so that floats sit at page tops, are spread evenly over the pages, and stay close to their first citation, without text-only pages next to pages crowded with floats and blank space. Use after the text and the figures are final or after an edit that shifts pages, before a PDF is sent to co-authors, reviewers or a journal. Not for drawing figures (use nature-figure).
 ---
 
@@ -34,7 +34,7 @@ The tools need `pymupdf` and `pdflatex` and live in `scripts/`. Run them from th
 1. Compile the manuscript fully, including the bibliography, and audit it:
 
    ```bash
-   python paper/Skills/figure-table-layout/scripts/check_layout.py paper/main.pdf
+   python paper/Skills/improve-layout/scripts/check_layout.py paper/main.pdf
    ```
 
    One line per page: lines of body text, floats, floats that are not at the page top, and blank height at the page end.
@@ -44,7 +44,7 @@ The tools need `pymupdf` and `pdflatex` and live in `scripts/`. Run them from th
 
    ```bash
    mkdir -p <work_dir> && cp paper/main.aux paper/main.bbl <work_dir>/
-   python paper/Skills/figure-table-layout/scripts/improve_layout.py paper/main.tex <work_dir> <work_dir>/new.tex --seconds 60
+   python paper/Skills/improve-layout/scripts/improve_layout.py paper/main.tex <work_dir> <work_dir>/new.tex --seconds 60
    ```
 
    The search never writes to `main.tex`. It changes only the order of the float blocks and their placement option, and stops if any
