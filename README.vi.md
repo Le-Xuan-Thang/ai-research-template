@@ -48,7 +48,6 @@ configs/                         Cấu hình dữ liệu, mô hình và thí ngh
 experiments/<experiment>/        Bản chụp cấu hình và kết quả từng bộ dữ liệu
 docs/{en,vi}/                    Tài liệu tiếng Anh chuẩn và bản dịch tiếng Việt
 paper/                           Bản thảo Elsevier CAS một tệp và hình bài báo
-website/                         Dashboard dự án không cần dependency
 .agent/                          Ngữ cảnh, bàn giao và quyết định lâu dài
 ```
 
@@ -104,7 +103,6 @@ Tiếng Anh là nguồn chuẩn cho nội dung kỹ thuật và nội dung dành
 - [Cấu trúc kho mã nguồn](docs/vi/repository-structure.md)
 - [Quy trình nghiên cứu](docs/vi/research-workflow.md)
 - [Tài liệu tiếng Anh](docs/en/repository-structure.md)
-- [Dashboard dự án](website/index.html)
 - [Lịch sử thay đổi](CHANGELOG.md)
 
 ## Đóng góp

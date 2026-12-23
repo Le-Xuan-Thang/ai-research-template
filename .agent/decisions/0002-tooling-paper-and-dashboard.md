@@ -1,6 +1,6 @@
 # Decision 0002: Use uv, a single-file Elsevier manuscript, and a static dashboard
 
-- **Status:** Accepted
+- **Status:** Accepted; the dashboard part was withdrawn on 2026-12-23 and `website/` was removed because it was not used
 - **Date:** 2026-09-03
 
 ## Context

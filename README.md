@@ -45,7 +45,6 @@ configs/                         Dataset, model, and experiment configurations
 experiments/<experiment>/        Configuration snapshots and dataset-specific results
 docs/{en,vi}/                    Canonical English docs and Vietnamese translations
 paper/                           Single-file Elsevier CAS manuscript and figures
-website/                         Dependency-free project dashboard
 .agent/                          Current context, handoff, and durable decisions
 ```
 
@@ -101,7 +100,6 @@ English is canonical for technical and machine-facing content. Vietnamese transl
 - [Repository structure](docs/en/repository-structure.md)
 - [Research workflow](docs/en/research-workflow.md)
 - [Vietnamese documentation](docs/vi/repository-structure.md)
-- [Project dashboard](website/index.html)
 - [Changelog](CHANGELOG.md)
 
 ## Contributing

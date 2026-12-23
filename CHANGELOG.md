@@ -18,6 +18,10 @@ All notable changes to this research project are documented here. This file foll
 
 - Ramdisk helper keeps the scratch directories of runs outside the working directory distinct.
 
+### Removed
+
+- Static project dashboard `website/`, which was not used.
+
 ## [0.1.0] - 2026-09-14
 
 First public version, before the first skills were added. It has no GitHub release.
