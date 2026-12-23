@@ -21,7 +21,7 @@ STATE = {}
 def set_top(block):
     m = OPTION.match(block)
     old = m[2] or ""
-    new = re.sub(r"pos=\w+", "pos=t", old) if "pos=" in old else "[t]"
+    new = re.sub(r"pos=[^,\]]+", "pos=t", old) if "pos=" in old else "[t]"
     return m[1] + new + block[m.end():]
 
 
@@ -35,7 +35,8 @@ def split_source(tex):
     ends = [tex.find(k) for k in ("\\bibliographystyle", "\\bibliography{", "\\begin{thebibliography}", "\\end{document}")]
     end = min(e for e in ends if e >= 0)
     body = tex[begin:end]
-    floats = [set_top(m[0].strip()) for m in FLOAT.finditer(body)]
+    cut = body.find("\\appendix") if "\\appendix" in body else len(body)
+    floats = [set_top(m[0].strip()) if m.start() < cut else m[0].strip() for m in FLOAT.finditer(body)]
     paragraphs, start = [], []
     for part in re.split(r"\n\s*\n", FLOAT.sub("\n\n@@FLOAT@@\n\n", body)):
         if part.strip() == "@@FLOAT@@":

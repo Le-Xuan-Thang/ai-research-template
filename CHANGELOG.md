@@ -4,6 +4,14 @@ All notable changes to this research project are documented here. This file foll
 
 ## [Unreleased]
 
+### Added
+
+- Improve-layout skill: rules for what belongs in the body and what in an appendix, and for keeping appendix tables inside the appendix.
+
+### Fixed
+
+- `improve_layout.py` keeps the placement of appendix floats and also resets forced options such as `!h` in the body; `check_layout.py` finds citations of appendix floats and does not ask for them at the page top.
+
 ## [0.2.0] - 2026-12-23
 
 ### Added

@@ -7,6 +7,10 @@ import pymupdf
 LABEL = re.compile(r"(Figure|Fig\.|Table)\s+([A-Z]?\.?\d+)(?=[:.]|$|\s*[|])")
 
 
+def must_be_at_top(name):
+    return name.split()[1].isdigit()
+
+
 def read_pages(pdf):
     raw, sizes = [], Counter()
     with pymupdf.open(pdf) as doc:
@@ -41,7 +45,7 @@ def read_pages(pdf):
             "page": number,
             "lines": len(text),
             "floats": [c for _, c in captions],
-            "not_top": [c for y, c in captions if y > first],
+            "not_top": [c for y, c in captions if y > first and must_be_at_top(c)],
             "blank": max(0.0, (bottom - end) / (bottom - top)),
             "text": " ".join(l[2] for l in text),
             "all": [l[2] for l in area],
@@ -52,7 +56,7 @@ def read_pages(pdf):
 def first_citations(pages):
     found = {}
     for p in pages:
-        for kind, number in re.findall(r"\b(Fig(?:ure|s)?|Tables?)\.?\s*(\d+)", p["text"]):
+        for kind, number in re.findall(r"\b(Fig(?:ure|s)?|Tables?)\.?\s*((?:[A-Z]\.?)?\d+)", p["text"]):
             found.setdefault(f"{'Table' if kind.startswith('T') else 'Figure'} {number}", p["page"])
     return found
 
