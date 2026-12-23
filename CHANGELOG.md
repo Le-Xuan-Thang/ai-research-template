@@ -13,6 +13,7 @@ All notable changes to this research project are documented here. This file foll
 - Review-response skill `paper/Skills/review-response/`: triage of reviewer concerns (effect on the core claim, validity, stated assumptions), decision rules, response-letter template and `review_triage.py` (extract, check, summarize).
 - Ramdisk-first workspace skill `Skills/ramdisk-workspace/` and helper `src/project/ramdisk.py` (tmpfs scratch with memory guard, persistent fallback, SHA-256 verified promotion per run, never-overwrite).
 - Figure QA skill `paper/Skills/nature-figure/` (Python-only, collision, glyph-floor and panel-alignment audits) and mock peer-review skill `paper/Skills/nature-reviewer/` with run guide and templates, adapted from nature-skills (Apache-2.0).
+
 ### Fixed
 
 - Ramdisk helper keeps the scratch directories of runs outside the working directory distinct.
