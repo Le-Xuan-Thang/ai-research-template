@@ -6,7 +6,7 @@ All notable changes to this research project are documented here. This file foll
 
 ### Added
 
-- Float-layout skill `paper/Skills/float-layout/`: rules for figures and tables at page tops, a page audit (`float_layout.py`) and a position search (`float_search.py`).
+- Float-layout skill `paper/Skills/figure-table-layout/`: rules for figures and tables at page tops, a page audit (`check_layout.py`) and a position search (`improve_layout.py`).
 - Re-review mode: `review_triage.py followup` and `followup_instructions.md` track every issue of the previous round, next to a fresh blind review; severity definition in the reviewer instructions.
 - Review-response skill `paper/Skills/review-response/`: triage of reviewer concerns (effect on the core claim, validity, stated assumptions), decision rules, response-letter template and `review_triage.py` (extract, check, summarize).
 - Ramdisk-first workspace skill `Skills/ramdisk-workspace/` and helper `src/project/ramdisk.py` (tmpfs scratch with memory guard, persistent fallback, SHA-256 verified promotion per run, never-overwrite).

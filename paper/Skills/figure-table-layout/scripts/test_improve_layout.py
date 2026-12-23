@@ -1,6 +1,6 @@
 import unittest
 
-import float_search as fs
+import improve_layout as fs
 
 TEX = r"""\documentclass{article}
 \begin{document}

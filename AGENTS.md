@@ -23,7 +23,7 @@ Repository rules:
 - Keep the complete Elsevier manuscript in `paper/main.tex`; do not split it into section files. Put publication figures in `paper/figs/`.
 - Before writing or reviewing manuscript content, read `paper/Skills/write-ai-paper/SKILL.md`, its required `General.md`, and the routed task-specific guidance.
 - Before creating or changing any figure in `paper/figs/` or its plotting code, read `paper/Skills/nature-figure/SKILL.md`, run its audits, and record the results in a new `figure_qa_<date>_<nn>/` run record.
-- After the last text or figure edit and before sharing the manuscript PDF, follow `paper/Skills/float-layout/SKILL.md`: figures and tables at page tops, spread over the pages, close to their first citation.
+- After the last text or figure edit and before sharing the manuscript PDF, follow `paper/Skills/figure-table-layout/SKILL.md`: figures and tables at page tops, spread over the pages, close to their first citation.
 - Run a mock peer review only when the user asks. Follow `paper/Skills/nature-reviewer/RUN.md` (protocol in its `SKILL.md`); keep reviews as internal evidence in a new run record, never in the manuscript.
 - When review reports arrive (real or mock), follow `paper/Skills/review-response/SKILL.md` before editing the manuscript: triage every concern against the core claim with checked evidence, and ask the user before revising.
 - Before launching long or file-heavy runs (simulation, training sweeps), follow `Skills/ramdisk-workspace/SKILL.md`: regenerable intermediates on a tmpfs ramdisk when available, final artefacts promoted to the experiment directory with checksum verification after each run.

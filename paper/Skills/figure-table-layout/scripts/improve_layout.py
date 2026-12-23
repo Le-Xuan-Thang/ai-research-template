@@ -10,7 +10,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import float_layout
+import check_layout
 
 FLOAT = re.compile(r"^\\begin\{((?:figure|table)\*?)\}.*?\\end\{\1\}[ \t]*$", re.S | re.M)
 OPTION = re.compile(r"^(\\begin\{(?:figure|table)\*?\})(\[[^\]]*\])?")
@@ -74,7 +74,7 @@ def cost_of_pages(pages, n_floats):
     where = {f: p["page"] for p in pages for f in p["floats"]}
     if len(where) != n_floats:
         return FAILED / 10
-    cited = float_layout.first_citations(pages)
+    cited = check_layout.first_citations(pages)
     stop = next((p["page"] for p in pages if any(t.lower() in ("references", "bibliography") for t in p["all"])), len(pages))
     cost = 3.0 * len(pages)
     for name, page in where.items():
@@ -105,7 +105,7 @@ def score(pos):
         tex = trial / (STATE["stem"] + ".tex")
         tex.write_text(build(src, pos), encoding="utf-8")
         subprocess.run(["pdflatex", "-interaction=batchmode", f"-output-directory={trial}", str(tex)], cwd=STATE["folder"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
-        return cost_of_pages(float_layout.read_pages(tex.with_suffix(".pdf")), len(src["floats"]))
+        return cost_of_pages(check_layout.read_pages(tex.with_suffix(".pdf")), len(src["floats"]))
     except (OSError, RuntimeError, ValueError, IndexError, subprocess.TimeoutExpired):
         return FAILED
     finally:
