@@ -12,7 +12,7 @@ Maintain `ai-research-template` as a lightweight, public, reusable, multi-datase
 - English documentation is canonical; Vietnamese translations are aligned for human-facing guides.
 - Python setup is `uv`-first with Python 3.10 pinned in `.python-version`; standard `venv`/`pip` remains a fallback.
 - `paper/` contains the existing Elsevier CAS assets and local `write-ai-paper` skill. The complete manuscript belongs in the single `paper/main.tex`, with publication figures in `paper/figs/`.
-- `website/` is a dependency-free project dashboard and `CHANGELOG.md` records notable releases and updates.
+- `CHANGELOG.md` records notable releases and updates.
 - The public repository identity is `Le-Xuan-Thang/ai-research-template`; MIT is the canonical project license, with third-party Elsevier assets retaining their own notices and terms.
 - GitHub-facing contribution and citation metadata are available in `CONTRIBUTING.md` and `CITATION.cff`.
 - `AGENTS.md` requires proactive handoffs before context, quota, or long-running work can outlive a session.

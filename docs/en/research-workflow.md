@@ -34,7 +34,7 @@ For long or file-heavy runs, keep regenerable intermediates on a tmpfs ramdisk w
 
 Put cross-dataset tables, plots, and conclusions in `experiments/<experiment>/summary/`. Use `notebooks/analysis/` for comparisons, ablations, error analysis, statistics, and figure generation. Publication-ready material can then flow into `paper/figs/` and the single `paper/main.tex` while retaining links to its experiment and configuration. AI agents must follow `paper/Skills/write-ai-paper/SKILL.md` for manuscript tasks.
 
-Update `website/` with verified highlights, results, and milestones. It is a presentation layer: canonical values remain in experiment records and analysis outputs. Record notable repository changes in `CHANGELOG.md`.
+Canonical values remain in experiment records and analysis outputs. Record notable repository changes in `CHANGELOG.md`.
 
 ## 6. Preserve continuity
 
